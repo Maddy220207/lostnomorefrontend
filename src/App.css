@@ -1,0 +1,541 @@
+/* ---------- LAYOUT ---------- */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  font-family: "Poppins", sans-serif;
+  background: #f7f9fc;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+  width: 240px;
+  background: #1f1f1f;
+  color: #fff;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 3px 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar h2 {
+  margin: 0 0 20px 0;
+  font-size: 22px;
+  font-weight: 700;
+  border-left: 4px solid #2f9d58;
+  padding-left: 8px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.sidebar ul li {
+  padding: 12px 14px;
+  margin: 10px 0;
+  background: #2b2b2b;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.sidebar ul li:hover {
+  background: #3a3a3a;
+  transform: translateX(3px);
+}
+
+/* ---------- MAIN CONTENT AREA ---------- */
+.main-content {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+  background: #f3f4f6;
+  border-radius: 14px 0 0 14px;
+}
+
+/* ---------- FORMS ---------- */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  border: 1px solid #cfd4d9;
+  border-radius: 10px;
+  background: #f9fafb;
+  font-size: 14px;
+  transition: 0.2s ease-in-out;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #2f9d58;
+  box-shadow: 0 0 0 2px rgba(47, 157, 88, 0.25);
+  background: #fff;
+  outline: none;
+}
+
+/* ---------- BUTTONS ---------- */
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #2f9d58;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+button:hover {
+  background: #267846;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- IMAGES ---------- */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* ---------- HEADINGS ---------- */
+.main-content h2 {
+  margin-bottom: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* ---------- CARD STYLE (optional use) ---------- */
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+}
+
+/* ---------- ANIMATION ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fadeIn {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* ---- PAGE LAYOUT ---- */
+.profile-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  font-family: "Poppins", sans-serif;
+  background: #f7f9fc;
+  min-height: 100vh;
+}
+
+/* ---- PROFILE CARD ---- */
+.profile-card {
+  width: 520px;
+  background: #ffffff;
+  padding: 28px 32px;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e6e8eb;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.profile-card h2 {
+  margin: 0;
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #222;
+  border-left: 4px solid #2f9d58;
+  padding-left: 10px;
+}
+
+/* ---- FORM ---- */
+.profile-form label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.profile-form input,
+.profile-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #cfd4d9;
+  background: #f9fafb;
+  box-sizing: border-box;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease-in-out;
+}
+
+.profile-form input:focus,
+.profile-form textarea:focus {
+  border-color: #2f9d58;
+  box-shadow: 0 0 0 2px rgba(47, 157, 88, 0.2);
+  background: #fff;
+}
+
+/* ---- BUTTONS ---- */
+.profile-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.btn {
+  background: #2f9d58;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.btn:hover {
+  background: #267846;
+}
+
+.btn:disabled {
+  background: #9ac8aa;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #e0e4e7;
+  color: #222;
+}
+
+.btn-secondary:hover {
+  background: #d3d8dc;
+}
+
+/* ---- SAVED INFO ---- */
+.profile-saved {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #e6e6e6;
+}
+
+.profile-saved h4 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.profile-saved div {
+  font-size: 14px;
+  margin: 3px 0;
+  color: #444;
+}
+
+/* ---- ANIMATIONS ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* ---------- CONTAINER ---------- */
+.report-container {
+  max-width: 720px;
+  background: #ffffff;
+  margin: auto;
+  padding: 28px 32px;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  font-family: "Poppins", sans-serif;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* ---------- HEADING ---------- */
+.report-container h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #222;
+  border-left: 4px solid #2f9d58;
+  padding-left: 10px;
+}
+
+/* ---------- FORM INPUTS ---------- */
+.report-container label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.report-container input,
+.report-container textarea,
+.report-container select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #cfd4d9;
+  background: #f9fafb;
+  font-size: 14px;
+  transition: 0.2s ease-in-out;
+}
+
+.report-container input:focus,
+.report-container textarea:focus,
+.report-container select:focus {
+  border-color: #2f9d58;
+  background: #fff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(47, 157, 88, 0.25);
+}
+
+/* ---------- FILE INPUT ---------- */
+.report-container input[type="file"] {
+  padding: 8px;
+  background: #fff;
+  border: 1px dashed #cfd4d9;
+  cursor: pointer;
+}
+
+.report-container input[type="file"]:hover {
+  border-color: #2f9d58;
+}
+
+/* ---------- SUBMIT BUTTON ---------- */
+.report-container button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #2f9d58;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.25s ease;
+  margin-top: 16px;
+}
+
+.report-container button:hover {
+  background: #267846;
+}
+
+.report-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- IMAGE PREVIEW (Optional) ---------- */
+.report-preview {
+  margin-top: 14px;
+  border-radius: 10px;
+  max-width: 100%;
+}
+
+/* ---------- ANIMATION ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* ---------- LAYOUT ---------- */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  font-family: "Poppins", sans-serif;
+  background: #f7f9fc;
+  overflow: hidden;
+}
+
+/* ---------- TOPBAR (MOBILE ONLY) ---------- */
+.topbar {
+  display: none;
+  width: 100%;
+  padding: 16px 20px;
+  background: #1f1f1f;
+  color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999; /* stays on TOP */
+  font-size: 20px;
+  font-weight: 600;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hamburger {
+  font-size: 30px;
+  cursor: pointer;
+  padding: 4px 10px;
+  z-index: 10000; /* always clickable */
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+  width: 240px;
+  background: #1f1f1f;
+  color: #fff;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 3px 0 8px rgba(0, 0, 0, 0.2);
+  z-index: 5000; /* hamburger stays above */
+  transition: 0.3s ease-in-out;
+}
+
+.sidebar h2 {
+  margin: 0 0 20px 0;
+  font-size: 22px;
+  font-weight: 700;
+  border-left: 4px solid #2f9d58;
+  padding-left: 8px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.sidebar ul li {
+  padding: 12px 14px;
+  margin: 10px 0;
+  background: #2b2b2b;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.sidebar ul li:hover {
+  background: #3a3a3a;
+  transform: translateX(3px);
+}
+
+/* ---------- MAIN CONTENT ---------- */
+.main-content {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+  background: #f3f4f6;
+  border-radius: 14px 0 0 14px;
+  position: relative;
+  z-index: 1; /* below topbar */
+}
+
+/* ---------- FORM ELEMENTS ---------- */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  border: 1px solid #cfd4d9;
+  border-radius: 10px;
+  background: #f9fafb;
+  font-size: 14px;
+  transition: 0.2s ease-in-out;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #2f9d58;
+  box-shadow: 0 0 0 2px rgba(47, 157, 88, 0.25);
+  background: #fff;
+}
+
+/* ---------- BUTTON ---------- */
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #2f9d58;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+button:hover {
+  background: #267846;
+}
+
+button.logout-btn {
+  background: #e74c3c;
+}
+
+button.logout-btn:hover {
+  background: #c0392b;
+}
+
+/* ---------- CARD ---------- */
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+}
+
+/* ---------- ANIMATION ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fadeIn { animation: fadeIn 0.3s ease-in-out; }
+
+/* ---------- MOBILE RESPONSIVE MODE ---------- */
+@media (max-width: 768px) {
+
+  .topbar {
+    display: flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    height: 100%;
+    left: -260px; /* hidden initially */
+    top: 0;
+    padding-top: 80px;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .dashboard-container {
+    padding-top: 60px; /* so content sits below topbar */
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+}
+
+/* ensure nothing blocks taps */
+* { pointer-events: auto !important; }
