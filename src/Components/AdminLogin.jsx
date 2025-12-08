@@ -1,75 +1,58 @@
+// src/Components/AdminLogin.jsx
 import React, { useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import "../Registration.css"; // reuse same auth styling
 
 const AdminLogin = () => {
   const navigate = useNavigate();
-
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleAdminLogin = async (e) => {
+  const handleAdminLogin = (e) => {
     e.preventDefault();
-    setLoading(true);
 
-    try {
-      const res = await axios.post(`${process.env.REACT_APP_API_URL}/admin/login`, {
-        email,
-        password
-      });
-
-      if (res.data.status === "success") {
-        alert(res.data.message);
-
-        localStorage.setItem("token", res.data.token);
-        localStorage.setItem("role", "admin");
-        localStorage.setItem("adminEmail", res.data.email);
-
-        navigate("/admin-dashboard");
-      }
-    } catch (err) {
-      alert(err.response?.data?.message || "Admin login failed");
+    if (username === "admin123" && password === "tceit") {
+      localStorage.setItem("isAdmin", "true");
+      alert("Admin Logged In Successfully!");
+      navigate("/admin-dashboard");
+    } else {
+      setError("Invalid admin username or password");
     }
-
-    setLoading(false);
   };
 
   return (
-    <div className="admin-login-container">
-      <form className="admin-login-form" onSubmit={handleAdminLogin}>
+    <div className="register-container">
+      <form className="register-form" onSubmit={handleAdminLogin}>
         <h2>Admin Login</h2>
 
+        {error && <p style={{ color: "red", fontSize: 14 }}>{error}</p>}
+
         <input
-          type="email"
-          placeholder="Admin Email"
-          value={email}
+          type="text"
+          placeholder="Admin Username"
           required
-          onChange={(e) => setEmail(e.target.value)}
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
         />
 
         <input
           type="password"
           placeholder="Admin Password"
-          value={password}
           required
+          value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
 
-        <button className="admin-btn" disabled={loading}>
-          {loading ? "Logging in..." : "Login as Admin"}
+        <button type="submit" className="register-btn">
+          Login as Admin
         </button>
 
-        <p
-          style={{
-            marginTop: "12px",
-            cursor: "pointer",
-            color: "#00d5ff",
-            textAlign: "center",
-          }}
-          onClick={() => navigate("/login")}
-        >
-          ← Back to User Login
+        <p className="login-text">
+          Not Admin?{" "}
+          <span className="login-link" onClick={() => navigate("/login")}>
+            User Login
+          </span>
         </p>
       </form>
     </div>
